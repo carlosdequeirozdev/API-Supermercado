@@ -1,15 +1,13 @@
 package br.com.supermarket.v1.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class SaleDetailDto {
+@Builder
+public class SaleDetailDTO {
     private Long id;
     private String productName;
     private Integer quantityProduct;

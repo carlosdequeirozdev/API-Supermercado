@@ -1,18 +1,18 @@
 package br.com.supermarket.v1.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Builder
 public class Sale {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,5 +23,8 @@ public class Sale {
     //Relacao que significa que cada venda tera uma sede
     @ManyToOne
     private Branch branch;
+
+    @OneToMany(mappedBy = "sale")
+    private List<SaleDetail> detail = new ArrayList<>();
 
 }

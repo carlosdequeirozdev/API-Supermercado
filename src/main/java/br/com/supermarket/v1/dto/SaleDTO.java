@@ -1,9 +1,6 @@
 package br.com.supermarket.v1.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -11,8 +8,8 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-
-public class SaleDto {
+@Builder
+public class SaleDTO {
 
     //Detalhes da venda
     private Long id;
@@ -23,7 +20,7 @@ public class SaleDto {
     private Long idBrunch;
 
     //Lista de detalhes
-    private List<SaleDetailDto> ditail;
+    private List<SaleDetailDTO> detail;
 
     //Total da venda
     private Double total;
