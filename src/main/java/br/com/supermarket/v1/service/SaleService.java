@@ -89,7 +89,7 @@ public class SaleService {
 
     public SaleDTO updateSale(Long id, SaleDTO saleDTO){
     Sale sale = saleRepository.findById(id).orElse(null);
-    if (sale == null) return new RuntimeException("Venda nao encontrada.");
+    if (sale == null) throw new RuntimeException("Venda nao encontrada.");
 
     if (saleDTO.getDate()!=null){
         sale.setDate(saleDTO.getDate());
@@ -99,8 +99,9 @@ public class SaleService {
     }
     if (saleDTO.getIdBrunch()!=null){
         Branch branch = branchRepository.findById(saleDTO.getIdBrunch()).orElse(null);
-        if (branch==null) throw new NotFoundException("Filial nao encontrada.")
-        sale.setBranch(sale);
+        if (branch == null) throw new NotFoundException("Filial nao encontrada.");
+
+        sale.setBranch(branch);
     }
     saleRepository.save(sale);
     SaleDTO saleOut = Mapper.toDTO(sale);
@@ -108,7 +109,7 @@ public class SaleService {
     }
 
     public void deleteSale(Long id){
-        if(!saleRepositoryRepository.existsById(id)){
+        if(!saleRepository.existsById(id)){
             throw new NotFoundException("Produto nao encontrado para ser eliminado.");
         }
         saleRepository.deleteById(id);

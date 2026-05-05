@@ -5,18 +5,16 @@ import br.com.supermarket.v1.exception.NotFoundException;
 import br.com.supermarket.v1.mapper.Mapper;
 import br.com.supermarket.v1.model.Product;
 import br.com.supermarket.v1.repository.ProductoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class ProductService {
-
+    @Autowired
     private ProductoRepository productoRepository;
 
-    public ProductService(ProductoRepository productoRepository) {
-        this.productoRepository = productoRepository;
-    }
     //metodo CREATE
     public ProductDTO createProduct(ProductDTO productoDto) {
          Product prod = Product.builder()
