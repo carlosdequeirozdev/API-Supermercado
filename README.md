@@ -52,6 +52,8 @@ cd API-Supermercado
 
 The API will be available at: `http://localhost:8080`
 H2 Console: `http://localhost:8080/h2-console`
+username= `sa`
+password= ` `
 
 ## 🗂️ Entity Diagram
 
