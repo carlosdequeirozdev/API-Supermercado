@@ -47,7 +47,6 @@ cd API-Supermercado
 # Run the application
 ./mvnw spring-boot:run
 
-# Use Postman application to validate the endpoints
 ```
 
 The API will be available at: `http://localhost:8080`
@@ -62,3 +61,7 @@ Branch (1) ──────< (N) Product
 Branch (1) ──────< (N) Sale
 Sale   (N) >──────(1) Product
 ```
+## 📬 API Endpoints
+### Use Postman app to validate the endpoints
+
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://carlos-dequeiroz-dev-8317558.postman.co/workspace/Carlos's-Workspace~a6c8dc96-e945-4dba-8405-d92d19d2e100/request/53954451-b5962f94-7533-49bb-b2d4-41c6d792511d?action=share&creator=53954451)

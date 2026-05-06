@@ -12,6 +12,7 @@ import br.com.supermarket.v1.repository.BranchRepository;
 import br.com.supermarket.v1.repository.ProductoRepository;
 import br.com.supermarket.v1.repository.SaleRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -20,11 +21,11 @@ import java.util.List;
 @RequiredArgsConstructor
 @Service
 public class SaleService {
-
+    @Autowired
     private SaleRepository saleRepository;
-
+    @Autowired
     private BranchRepository branchRepository;
-
+    @Autowired
     private ProductoRepository productoRepository;
 
     public SaleDTO createSale(SaleDTO saleDTO){
@@ -76,14 +77,16 @@ public class SaleService {
 
 
     public List<SaleDTO> getAllSale(){
+
         List<Sale> sales = saleRepository.findAll();
-         List<SaleDTO> saleDTO = new ArrayList<>();
+        List<SaleDTO> saleDTO = new ArrayList<>();
 
          SaleDTO dto;
          for (Sale s : sales){
              dto = Mapper.toDTO(s);
              saleDTO.add(dto);
          }
+
          return saleDTO;
     }
 

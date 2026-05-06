@@ -5,19 +5,16 @@ import br.com.supermarket.v1.exception.NotFoundException;
 import br.com.supermarket.v1.mapper.Mapper;
 import br.com.supermarket.v1.model.Branch;
 import br.com.supermarket.v1.repository.BranchRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class BranchService {
+    @Autowired
     private BranchRepository branchRepository;
 
-    public BranchService(BranchRepository branchRepository) {
-        this.branchRepository = branchRepository;
-    }
-
-     //metodo criar uma filial (CREATE)
     public BranchDTO createBranch(BranchDTO branchDto){
         Branch bran = Branch.builder()
                 .name(branchDto.getName())
@@ -25,13 +22,13 @@ public class BranchService {
                 .build();
         return Mapper.toDTO(branchRepository.save(bran));
     }
-    //metodo para obtener todas as filiais (READ)
+
     public List<BranchDTO> getAllBranch(){
         return branchRepository.findAll()
                 .stream().map(Mapper::toDTO).toList();
     }
 
-    //metodo para modificar uma filial  (UPDATE)
+
     public BranchDTO editBranch(Long id, BranchDTO branchDto){
         Branch bran = branchRepository.findById(id)
                 .orElseThrow(()-> new RuntimeException("Nenhuma filial encontrada."));
@@ -40,9 +37,9 @@ public class BranchService {
         return Mapper.toDTO(branchRepository.save(bran));
     }
 
-    //metodo para deletar uma filial (DELETE)
+
     public void deleteBranch(Long id){
-        if(branchRepository.existsById(id)){
+        if(!branchRepository.existsById(id)){
             throw new NotFoundException("Filial nao encontrada para ser eliminada.");
         }
         branchRepository.deleteById(id);

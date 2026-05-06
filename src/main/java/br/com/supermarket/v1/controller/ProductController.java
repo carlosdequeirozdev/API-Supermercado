@@ -2,9 +2,7 @@ package br.com.supermarket.v1.controller;
 
 import br.com.supermarket.v1.dto.ProductDTO;
 import br.com.supermarket.v1.service.ProductService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

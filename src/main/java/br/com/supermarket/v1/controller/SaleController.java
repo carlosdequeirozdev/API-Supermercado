@@ -4,6 +4,7 @@ import br.com.supermarket.v1.dto.SaleDTO;
 import br.com.supermarket.v1.model.Sale;
 import br.com.supermarket.v1.service.SaleService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,7 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/sales")
 public class SaleController {
-
+    @Autowired
     private SaleService service;
     @GetMapping
     public ResponseEntity<List<SaleDTO>> getAllSale(){
